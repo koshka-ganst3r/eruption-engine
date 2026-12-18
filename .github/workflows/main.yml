@@ -1,0 +1,36 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Vulkan SDK
+        uses: humbletim/setup-vulkan-sdk@v1.2.0
+        with:
+          vulkan-version: latest
+          vulkan-components: Vulkan-Headers, Vulkan-Loader, Shader-Toolchain
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release -j
+
+      - name: Upload Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-windows
+          path: |
+            build/Release/
+            assets/
+            shaders/
+            engine_config.json
