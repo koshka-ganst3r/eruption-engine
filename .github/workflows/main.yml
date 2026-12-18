@@ -29,7 +29,8 @@ jobs:
           git clone --depth 1 https://github.com/nlohmann/json.git deps_json
 
       - name: Configure CMake
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON=${{ github.workspace }}/deps_json
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DFETCHCONTENT_GIT_SHALLOW=ON -DCMAKE_CXX_FLAGS="/FIalgorithm /DNOMINMAX"
+
 
       - name: Build
         run: cmake --build build --config Release -j
