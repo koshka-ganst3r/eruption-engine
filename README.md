@@ -5,7 +5,7 @@ A 2D game engine written in modern C++20, featuring a live editor, an entity-com
 This fork contains fixes for original engine
 All fixes list:
 1. added 1 build command to build the editor, in original project its 2 commands that builds only game
-2. added 1 simple include into src/editor/core/CoordinateUtils.h (#include <algorithm>), without this fix editor will not build.
+2. added 1 simple include into src/editor/core/CoordinateUtils.h (#include algorithm), without this fix editor will not build.
 3. in editor default script PixelBrush.cpp keys changed from numpad to basic digits
 4. in future new fixes gets added
 
